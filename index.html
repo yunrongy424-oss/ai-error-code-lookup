@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 AI 编程报错码速查与会员费用计算器 | Codex / Antigravity / ChatGPT 诊断工具</title>
+  <meta name="description" content="免费开源的 2026 AI 编程报错即时诊断工具与订阅费用对比计算器：支持 OpenAI Codex 403 / 1455 / WSL / 429、Google Antigravity Not Eligible / 卡加载、ChatGPT /api/auth/session 与拒付排查。" />
+  <meta name="robots" content="index,follow" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 AI 编程报错码速查与会员费用计算器",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "description": "输入 OpenAI Codex、Google Antigravity、ChatGPT 或 Gemini 报错关键词，秒查根因、复制终端修复命令并对比 2026 主流 AI 订阅方案日均成本。",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --brand: #059669;
+      --brand-soft: #ecfdf5;
+      --accent: #2563eb;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 45%, #ecfdf5 100%);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .search {
+      flex: 1 1 320px;
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tool-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .code-key { font-family: Consolas, Menlo, monospace; font-size: 13px; color: #b91c1c; font-weight: 700; }
+    .card h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    pre {
+      margin: 4px 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      font-family: Consolas, Menlo, monospace;
+    }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; gap: 8px; }
+    .btn-copy {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #e2e8f0; }
+    .guide-link { color: var(--brand); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+    .guide-link:hover { text-decoration: underline; }
+    .calc-panel {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+    .calc-panel h2 { margin: 0 0 6px; font-size: 22px; }
+    .calc-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 16px 0; }
+    .calc-row label { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .calc-row input[type="number"] {
+      width: 100px; height: 38px; padding: 0 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+    .price-strong { font-weight: 800; color: var(--brand); }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">2026 开源开发者诊断工具 · 免费免登录</span>
+      <h1>AI 编程报错码速查与 2026 订阅成本计算器</h1>
+      <p class="lead">覆盖 OpenAI Codex CLI、Google Antigravity（反重力 IDE）、ChatGPT 会话/支付与 Gemini 配额常见故障。输入错误码秒查根因、复制终端命令并直达深度中文排障手册。</p>
+      <div class="controls">
+        <input id="q" class="search" type="search" placeholder="输入报错关键词，如 403、1455、10013、WSL、429、not eligible、session、card declined…" />
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-filter="all">全部报错</button>
+        <button class="chip" data-filter="codex">OpenAI Codex</button>
+        <button class="chip" data-filter="antigravity">Google Antigravity</button>
+        <button class="chip" data-filter="chatgpt">ChatGPT 会话与支付</button>
+        <button class="chip" data-filter="plan">套餐与安全</button>
+      </div>
+    </header>
+
+    <section id="cards" class="grid" aria-label="报错诊断列表"></section>
+
+    <section class="calc-panel" aria-label="2026 AI 订阅成本对比计算器">
+      <h2>2026 主流 AI 订阅日均成本换算器</h2>
+      <p class="lead">调整参考汇率，实时测算 ChatGPT Go / 美区半价 Plus / 正价 Plus / Pro 与 Gemini Pro / AI Ultra 的日均投入，快速匹配开发强度。</p>
+      <div class="calc-row">
+        <label for="fx">参考汇率（1 USD = RMB）：</label>
+        <input id="fx" type="number" step="0.05" min="5" max="10" value="7.25" />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>方案名称</th>
+            <th>官方月费参考</th>
+            <th>折合人民币 / 月</th>
+            <th>折合每天成本</th>
+            <th>适用人群与详细对比</th>
+          </tr>
+        </thead>
+        <tbody id="calcBody"></tbody>
+      </table>
+    </section>
+
+    <section class="calc-panel" aria-label="2026 完整排障文档静态目录">
+      <h2>2026 完整中文排障与选型专题目录</h2>
+      <p class="lead">按故障类型与订阅需求整理的静态图文参考，方便收藏与离线查阅：</p>
+      <ul style="columns:2;column-gap:28px;padding-left:20px;margin:14px 0 0;font-size:14.5px;line-height:2;">
+        <li><a class="guide-link" href="https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue">OpenAI Codex 403 / 1455 / WSL / 429 完整排查手册</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue">Google Antigravity（反重力）卡加载与 429 排错指南</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/google-antigravity-diqu-shouxian-gaiqu-jiaocheng">Google Antigravity 地区不可用官方改区表单教程</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-zhuomian-shouji-yanzheng-zenme-guo">ChatGPT 桌面端与 Codex 短信验证排查指南</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-api-auth-session-kong-paicha">ChatGPT /api/auth/session 返回空 {} 排查笔记</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban">ChatGPT Plus 银行卡被拒（Card Declined）解决思路</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue">ChatGPT Plus 美区半价 10 美元攻略与日区 0 元避坑</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie">ChatGPT Go 与 ChatGPT Plus 权益区别对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan">ChatGPT、Claude、Gemini 御三家 2026 选型建议</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gemini-xuesheng-renzheng-yu-pro-ultra-duibi">Gemini 学生认证与 Pro / AI Ultra 5x / 20x 对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-chengpin-hao-gaibang-2fa-jiaocheng">ChatGPT 成品号改密与 2FA 安全加固步骤</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/meiqu-apple-id-shiyong-yu-baocun">美区 Apple ID 防锁机安全使用规范</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <div>
+        独立开源技术工具，与 OpenAI / Google / Anthropic / xAI 无隶属关系。
+      </div>
+      <div>
+        延伸资源：
+        <a href="https://aiytw.com/">aiytw.com 首页</a> ·
+        <a href="https://aiytw.com/guide">中文 AI 排错与订阅指南库</a> ·
+        <a href="https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue">Codex 排错大全</a> ·
+        <a href="https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue">Antigravity 排错大全</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const ERRORS = [
+      {
+        cat: "codex",
+        tool: "OpenAI Codex CLI",
+        code: "403 Forbidden",
+        title: "Token exchange failed: Country/region not supported",
+        cause: "本地 ~/.codex/auth.json 残留旧凭证，或终端进程出口位于非支持地区。",
+        cmd: "codex logout && mv ~/.codex/auth.json ~/.codex/auth.json.bak",
+        link: "https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue",
+        linkText: "查看 Codex 403 完整排查 →"
+      },
+      {
+        cat: "codex",
+        tool: "OpenAI Codex CLI",
+        code: "1455 / os error 10013",
+        title: "浏览器授权完成但终端一直转圈 / WSL2 回调失败",
+        cause: "localhost:1455 被 Windows Hyper-V/Docker 保留端口占用，或 WSL2 回环隔离。",
+        cmd: "codex logout && codex login --device-auth",
+        link: "https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue",
+        linkText: "查看 1455 与 WSL2 方案 →"
+      },
+      {
+        cat: "codex",
+        tool: "OpenAI Codex CLI",
+        code: "Connection failed",
+        title: "Connection failed: error sending request",
+        cause: "后台 daemon 进程假死，或 127.0.0.1 / localhost 未配置直连绕过。",
+        cmd: "codex --no-daemon",
+        link: "https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue",
+        linkText: "查看守护进程排障 →"
+      },
+      {
+        cat: "codex",
+        tool: "OpenAI Codex",
+        code: "/add-phone",
+        title: "跳转 /add-phone 提示「电话号码是必填项」",
+        cause: "触发 Codex 专项短信防滥用风控，+86 号段通常不支持且无法用邮箱/2FA替代。",
+        cmd: "# 需使用支持地区的海外实卡号码完成一次性短信校验",
+        link: "https://aiytw.com/guide/chatgpt-zhuomian-shouji-yanzheng-zenme-guo",
+        linkText: "查看手机验证完整攻略 →"
+      },
+      {
+        cat: "antigravity",
+        tool: "Google Antigravity",
+        code: "Not Eligible",
+        title: "Your current account is not eligible（地区不可用）",
+        cause: "Google 同时校验当前网络出口与账号历史关联国家/地区，需双重合规。",
+        cmd: "# 1) 检查 policies.google.com/terms  2) 提交 policies.google.com/country-association-form",
+        link: "https://aiytw.com/guide/google-antigravity-diqu-shouxian-gaiqu-jiaocheng",
+        linkText: "查看官方改区表单教程 →"
+      },
+      {
+        cat: "antigravity",
+        tool: "Google Antigravity",
+        code: "Setting Up / 卡加载",
+        title: "网页授权成功但客户端一直卡在 Setting Up Your Account",
+        cause: "企业/教育域(.edu)受限、系统时间未自动同步，或待处理的设备二次安全确认。",
+        cmd: "# 使用成年个人 @gmail.com，开启系统自动对时，并访问 g.co/verifyaccount",
+        link: "https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue",
+        linkText: "查看反重力卡加载排查 →"
+      },
+      {
+        cat: "antigravity",
+        tool: "Google Antigravity",
+        code: "429 Quota Exceeded",
+        title: "高频 Agent 改代码触发 429 或 Agent terminated",
+        cause: "多文件重构迅速耗尽免费配额，或客户端版本偏旧导致会话中断。",
+        cmd: "# 暂切轻量模型等待重置；高频工程开发按需评估 Gemini Pro / AI Ultra 5x/20x",
+        link: "https://aiytw.com/guide/gemini-xuesheng-renzheng-yu-pro-ultra-duibi",
+        linkText: "查看 Pro vs Ultra 对比 →"
+      },
+      {
+        cat: "chatgpt",
+        tool: "ChatGPT Web",
+        code: "session {}",
+        title: "/api/auth/session 返回空 {} 或反复跳登录页",
+        cause: "浏览器第三方 Cookie 拦截、扩展冲突或旧登录态缓存污染。",
+        cmd: "# 无痕窗口验证 + F12 -> Application -> Storage -> Clear site data",
+        link: "https://aiytw.com/guide/chatgpt-api-auth-session-kong-paicha",
+        linkText: "查看空 session 排查 →"
+      },
+      {
+        cat: "chatgpt",
+        tool: "ChatGPT Billing",
+        code: "Card Declined",
+        title: "银行卡被拒 / We are unable to authenticate payment",
+        cause: "发卡地与账单邮编不匹配，或短时间高频重试抬高 Stripe 支付风控分。",
+        cmd: "# 停止高频重试并冷却 24h；或改用合规渠道避免连续拒付",
+        link: "https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban",
+        linkText: "查看银行卡被拒方案 →"
+      },
+      {
+        cat: "plan",
+        tool: "ChatGPT Plus",
+        code: "US $10 / JP $0",
+        title: "日区 0 元试用封号 vs 美区官方半价 $10/月 规律",
+        cause: "日区 0 元试用风控极严易封号；美区干净新号约有概率触发 1～3 个月官方半价。",
+        cmd: "# 远离高封号 0 元入口；优先关注官方半价或稳妥合规方案",
+        link: "https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue",
+        linkText: "查看美区半价实测攻略 →"
+      },
+      {
+        cat: "plan",
+        tool: "Account Security",
+        code: "2FA / Apple ID",
+        title: "成品号改密绑定 2FA 与美区 Apple ID 防锁机红线",
+        cause: "下载海外 AI App 时误登系统 iCloud 会带来锁机风险；仅应登录 App Store。",
+        cmd: "# 铁律：只登录 App Store 商店，绝不登录系统「设置 -> iCloud」",
+        link: "https://aiytw.com/guide/chatgpt-plus-chengpin-hao-gaibang-2fa-jiaocheng",
+        linkText: "查看 2FA 安全加固指南 →"
+      }
+    ];
+
+    const PLANS = [
+      { name: "ChatGPT Go", usd: 8, desc: "轻量日常问答与入门辅助", url: "https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie", cta: "Go vs Plus 区别" },
+      { name: "ChatGPT Plus（美区半价期）", usd: 10, desc: "学生党高性价比，完整保留 Plus + Codex", url: "https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue", cta: "美区半价实测" },
+      { name: "ChatGPT Plus（官方正价）", usd: 20, desc: "个人开发者与办公全能主力", url: "https://aiytw.com/guide/chatgpt-plus-guonei-kaitong", cta: "Plus 开通指南" },
+      { name: "ChatGPT Pro / 高配 Codex", usd: 200, desc: "重度工程师防 429 限额与深度推理", url: "https://aiytw.com/guide/chatgpt-plus-vs-pro", cta: "Plus vs Pro 对比" },
+      { name: "Gemini Pro / AI Ultra", usd: 20, desc: "超长上下文 + Google Antigravity 编程加速", url: "https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan", cta: "御三家选型指南" }
+    ];
+
+    let activeCat = "all";
+    const cardsEl = document.getElementById("cards");
+    const qEl = document.getElementById("q");
+    const chipsEl = document.getElementById("chips");
+    const fxEl = document.getElementById("fx");
+    const calcBody = document.getElementById("calcBody");
+
+    function renderCards() {
+      const q = (qEl.value || "").trim().toLowerCase();
+      const list = ERRORS.filter((item) => {
+        const catOk = activeCat === "all" || item.cat === activeCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return [item.tool, item.code, item.title, item.cause, item.cmd].join(" ").toLowerCase().includes(q);
+      });
+      cardsEl.innerHTML = list.map((it, idx) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="tool-tag">${it.tool}</span>
+            <span class="code-key">${it.code}</span>
+          </div>
+          <h2>${it.title}</h2>
+          <p>${it.cause}</p>
+          <pre>${it.cmd.replace(/</g, "&lt;")}</pre>
+          <div class="card-actions">
+            <button class="btn-copy" data-cmd-idx="${idx}">复制命令/要点</button>
+            <a class="guide-link" href="${it.link}">${it.linkText}</a>
+          </div>
+        </article>
+      `).join("") || `<p class="lead">未匹配到该报错关键词，可前往 <a class="guide-link" href="https://aiytw.com/guide">完整 AI 排错指南中心</a> 查阅全部案例。</p>`;
+
+      cardsEl.querySelectorAll(".btn-copy").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = list[Number(btn.dataset.cmdIdx)];
+          if (navigator.clipboard && item) {
+            navigator.clipboard.writeText(item.cmd).catch(() => {});
+          }
+          btn.textContent = "已复制 ✓";
+          setTimeout(() => (btn.textContent = "复制命令/要点"), 1200);
+        });
+      });
+    }
+
+    function renderCalc() {
+      const fx = Math.max(5, Math.min(10, Number(fxEl.value) || 7.25));
+      calcBody.innerHTML = PLANS.map((p) => {
+        const rmb = p.usd * fx;
+        const perDay = rmb / 30;
+        return `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>$${p.usd} / 月</td>
+            <td>¥${rmb.toFixed(0)} / 月</td>
+            <td class="price-strong">约 ¥${perDay.toFixed(1)} / 天</td>
+            <td>${p.desc} · <a class="guide-link" href="${p.url}">${p.cta} →</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    chipsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeCat = btn.dataset.filter;
+      chipsEl.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      renderCards();
+    });
+    qEl.addEventListener("input", renderCards);
+    fxEl.addEventListener("input", renderCalc);
+
+    renderCards();
+    renderCalc();
+  </script>
+</body>
+</html>
