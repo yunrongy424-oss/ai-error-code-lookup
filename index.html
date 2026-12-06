@@ -228,6 +228,14 @@
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie">ChatGPT Go 与 ChatGPT Plus 权益区别对比</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan">ChatGPT、Claude、Gemini 御三家 2026 选型建议</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/gemini-xuesheng-renzheng-yu-pro-ultra-duibi">Gemini 学生认证与 Pro / AI Ultra 5x / 20x 对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gemini-riqu-meiqu-ios-daichong-quebie">Gemini 日区 / 美区 / iOS 代充三渠道实时区别对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/google-zhifu-ziliao-zenme-shanchu-gemini">Google 支付资料怎么删除？Gemini 充值前防锁区清理</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gemini-bei-feng-dingyue-meishengxiao-zenme-ban">Gemini 订阅没生效或被封怎么办？原因与排查清单</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/grok-chongzhi-shibai-sso-cookie-cursor-paicha">Grok 充值失败与 sso Cookie / Cursor 权益排查</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-pro-100-200-500-zenme-xuan-codex">ChatGPT Pro 100 / 200 / 500 怎么选？Codex 配额对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/products/gemini-rb">Gemini 日区直充主入口（支持同区补差升级）</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/products/gemini-us">Gemini 美区直充入口（支持同区升级）</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/products/gemini-ios">Gemini iOS 内购代充入口（限免费号 · 质保订阅 30 天）</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-chengpin-hao-gaibang-2fa-jiaocheng">ChatGPT 成品号改密与 2FA 安全加固步骤</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/meiqu-apple-id-shiyong-yu-baocun">美区 Apple ID 防锁机安全使用规范</a></li>
       </ul>
@@ -322,6 +330,26 @@
         linkText: "查看 Pro vs Ultra 对比 →"
       },
       {
+        cat: "antigravity",
+        tool: "Google Payments / Gemini",
+        code: "Region / Payment Profile",
+        title: "Gemini 升级报错「居住地区与原地区不同」或订阅没生效",
+        cause: "Google 账号残留旧国家付款资料导致地区冲突，或 iOS 内购订阅期内无法跨区升级。",
+        cmd: "# 先打开 pay.google.com -> 设置 -> 关闭旧付款资料，再按日区/美区/iOS 规则选择渠道",
+        link: "https://aiytw.com/guide/google-zhifu-ziliao-zenme-shanchu-gemini",
+        linkText: "查看 Google 支付资料清理教程 →"
+      },
+      {
+        cat: "plan",
+        tool: "Grok / Cursor",
+        code: "sso Cookie / Recharge Fail",
+        title: "Grok 充值失败、sso 凭证失效或 Cursor 权益未同步",
+        cause: "提取 Cookie 时混入空格/误复制 cf_clearance，或登录态过期导致核验失败。",
+        cmd: "# F12 -> Application -> Cookies -> https://grok.com -> 仅复制 Name 为 sso 的 Value",
+        link: "https://aiytw.com/guide/grok-chongzhi-shibai-sso-cookie-cursor-paicha",
+        linkText: "查看 Grok 充值与 Cursor 排查 →"
+      },
+      {
         cat: "chatgpt",
         tool: "ChatGPT Web",
         code: "session {}",
@@ -367,8 +395,8 @@
       { name: "ChatGPT Go", usd: 8, desc: "轻量日常问答与入门辅助", url: "https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie", cta: "Go vs Plus 区别" },
       { name: "ChatGPT Plus（美区半价期）", usd: 10, desc: "学生党高性价比，完整保留 Plus + Codex", url: "https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue", cta: "美区半价实测" },
       { name: "ChatGPT Plus（官方正价）", usd: 20, desc: "个人开发者与办公全能主力", url: "https://aiytw.com/guide/chatgpt-plus-guonei-kaitong", cta: "Plus 开通指南" },
-      { name: "ChatGPT Pro / 高配 Codex", usd: 200, desc: "重度工程师防 429 限额与深度推理", url: "https://aiytw.com/guide/chatgpt-plus-vs-pro", cta: "Plus vs Pro 对比" },
-      { name: "Gemini Pro / AI Ultra", usd: 20, desc: "超长上下文 + Google Antigravity 编程加速", url: "https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan", cta: "御三家选型指南" }
+      { name: "ChatGPT Pro（100/200/500 档）", usd: 200, desc: "重度 Codex 工程师多档高并发与深度推理", url: "https://aiytw.com/guide/chatgpt-pro-100-200-500-zenme-xuan-codex", cta: "Pro 100/200/500 选型" },
+      { name: "Gemini Pro / AI Ultra（三渠道）", usd: 20, desc: "超长上下文 + Google Antigravity 编程加速", url: "https://aiytw.com/guide/gemini-riqu-meiqu-ios-daichong-quebie", cta: "日/美/iOS 三渠道对比" }
     ];
 
     let activeCat = "all";
