@@ -218,11 +218,16 @@
       <h2>2026 完整中文排障与选型专题目录</h2>
       <p class="lead">按故障类型与订阅需求整理的静态图文参考，方便收藏与离线查阅：</p>
       <ul style="columns:2;column-gap:28px;padding-left:20px;margin:14px 0 0;font-size:14.5px;line-height:2;">
+        <li><a class="guide-link" href="https://aiytw.com/">ChatGPT代充与 GPT代充实时价格首页（菲/埃/智利三区 Plus &amp; Pro）</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gpt-daichong-2026-zizhu-kami-bikeng-zhinan">GPT代充与ChatGPT代充购买决策指南：选档、续费与质保边界</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-feiqu-aiqu-daichong-quebie">ChatGPT 菲区、埃区、智利区怎么选？Plus 与 Pro 实时价格对比</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gpt-dijia-daichong">GPT低价代充为什么便宜？价格差异、风险与退款边界说明</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/gpt-6-3-astra-tibo-dongtai-yuce-yu-dingyue-zhunbei">GPT-6.3 Astra 正式发布亮点解析：Work/Codex 用量与 Persistent Mode</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue">OpenAI Codex 403 / 1455 / WSL / 429 完整排查手册</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue">Google Antigravity（反重力）卡加载与 429 排错指南</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/google-antigravity-diqu-shouxian-gaiqu-jiaocheng">Google Antigravity 地区不可用官方改区表单教程</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-zhuomian-shouji-yanzheng-zenme-guo">ChatGPT 桌面端与 Codex 短信验证排查指南</a></li>
-        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-api-auth-session-kong-paicha">ChatGPT /api/auth/session 返回空 {} 排查笔记</a></li>
+        <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-session-token-huoqu-shibai">ChatGPT /api/auth/session 返回空 {} 排查笔记</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban">ChatGPT Plus 银行卡被拒（Card Declined）解决思路</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue">ChatGPT Plus 美区半价 10 美元攻略与日区 0 元避坑</a></li>
         <li><a class="guide-link" href="https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie">ChatGPT Go 与 ChatGPT Plus 权益区别对比</a></li>
@@ -356,8 +361,18 @@
         title: "/api/auth/session 返回空 {} 或反复跳登录页",
         cause: "浏览器第三方 Cookie 拦截、扩展冲突或旧登录态缓存污染。",
         cmd: "# 无痕窗口验证 + F12 -> Application -> Storage -> Clear site data",
-        link: "https://aiytw.com/guide/chatgpt-api-auth-session-kong-paicha",
+        link: "https://aiytw.com/guide/chatgpt-session-token-huoqu-shibai",
         linkText: "查看空 session 排查 →"
+      },
+      {
+        cat: "codex",
+        tool: "GPT-6.3 Astra / Codex",
+        code: "Persistent Mode / 3x Usage",
+        title: "GPT-6.3 Astra 发布后 Plus 5 小时窗口不够用或选型困惑",
+        cause: "同一套餐标准速度下 Work/Codex 使用 GPT-6.3 Astra 用量约提升至 3 倍；持续跑 Persistent Mode 建议评估 Pro 100/200/500。",
+        cmd: "/status && /compact  # 先查剩余额度并压缩长上下文，再评估是否同区补差升级 Pro",
+        link: "https://aiytw.com/guide/gpt-6-3-astra-tibo-dongtai-yuce-yu-dingyue-zhunbei",
+        linkText: "查看 GPT-6.3 Astra 选型指南 →"
       },
       {
         cat: "chatgpt",
